@@ -1,0 +1,12 @@
+{% macro skill_groups(skills) %}
+<div class="skills">
+    {% for group in skills %}
+        <div>
+            <h3>{{ group.group }}</h3>
+            <ul class="tags">
+                {% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+</div>
+{% endmacro %}

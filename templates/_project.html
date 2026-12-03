@@ -1,0 +1,16 @@
+{% macro project_item(project) %}
+<article class="project">
+    <div class="project-head">
+        <h3>{{ project.title }}</h3>
+        {% if project.link %}
+            <a class="text-link" href="{{ project.link }}" rel="noopener">View on GitHub</a>
+        {% endif %}
+    </div>
+    <div class="project-body">
+        <p>{{ project.description }}</p>
+        <ul class="tags">
+            {% for item in project.tech %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </div>
+</article>
+{% endmacro %}
