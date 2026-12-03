@@ -1,0 +1,444 @@
+/* Colours and type are set once here, so you can retheme the site by editing this block. */
+:root {
+    --ink: #15231c;
+    --muted: #4a5a51;
+    --paper: #f7f8f4;
+    --surface: #ffffff;
+    --line: #d5dbd0;
+    --accent: #1d5a3c;
+    --accent-hover: #14412b;
+    --on-accent: #ffffff;
+    --sun: #e2a72e;
+    --danger: #a3262a;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --page: 68rem;
+
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e7eee9;
+        --muted: #a3b5aa;
+        --paper: #101a15;
+        --surface: #16231c;
+        --line: #2b3c32;
+        --accent: #7fd3a0;
+        --accent-hover: #a6e3bd;
+        --on-accent: #0d1a13;
+        --danger: #ff8d8d;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.wrap {
+    width: min(100% - 2.5rem, var(--page));
+    margin-inline: auto;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    left: 1rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+/* ---- header and footer ---- */
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.1rem;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+.site-header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+    color: var(--ink);
+}
+
+.site-header nav a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+.site-footer {
+    margin-top: 4rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* ---- hero ---- */
+.hero {
+    padding-block: clamp(3rem, 9vw, 6rem) 3rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 8vw, 5.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+}
+
+.role {
+    margin: 0.9rem 0 0;
+    font-size: 1.3rem;
+    color: var(--muted);
+}
+
+.lead {
+    max-width: 40rem;
+    font-size: 1.2rem;
+    color: var(--muted);
+}
+
+.hero .lead {
+    margin-top: 1.5rem;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.status::before {
+    content: "";
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--sun);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+}
+
+.button.secondary {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.button.secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* ---- sections ---- */
+.section {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.page-head h1 {
+    font-size: clamp(2.2rem, 6vw, 3.25rem);
+    margin-bottom: 1.5rem;
+}
+
+.prose p {
+    max-width: 62ch;
+    margin: 0 0 1.1rem;
+}
+
+/* ---- projects ---- */
+.project {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.project:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.project-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+}
+
+.project-body p {
+    margin: 0 0 0.9rem;
+    max-width: 62ch;
+}
+
+@media (min-width: 48rem) {
+    .project {
+        grid-template-columns: 16rem 1fr;
+    }
+}
+
+.text-link {
+    font-weight: 600;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---- skills and timeline ---- */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.75rem;
+}
+
+.skills h3 {
+    margin-bottom: 0.7rem;
+}
+
+.timeline {
+    margin: 0;
+}
+
+.timeline div {
+    display: grid;
+    gap: 0.1rem 2rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.timeline div:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.timeline dt {
+    font-weight: 600;
+}
+
+.timeline dd {
+    margin: 0;
+}
+
+@media (min-width: 40rem) {
+    .timeline div {
+        grid-template-columns: 6rem 1fr;
+    }
+}
+
+/* ---- contact form ---- */
+.contact-grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 48rem) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 36rem) 1fr;
+    }
+}
+
+form {
+    display: grid;
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 0.75rem;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+form .button {
+    justify-self: start;
+    margin-top: 1.25rem;
+}
+
+.hp {
+    position: absolute;
+    left: -9999px;
+}
+
+.notice {
+    margin: 0 0 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-left-width: 5px;
+    border-radius: 6px;
+    background: var(--surface);
+}
+
+.notice.error {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.plain li {
+    margin-bottom: 0.4rem;
+}
+
+/* ---- admin messages ---- */
+.message {
+    margin-top: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+}
+
+.message h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
+}
+
+.message .meta {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.message-text {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

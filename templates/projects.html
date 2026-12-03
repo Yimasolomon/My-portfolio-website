@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_project.html" import project_item %}
+
+{% block title %}Projects | {{ site.name }}{% endblock %}
+{% block description %}Software projects by {{ site.name }}.{% endblock %}
+
+{% block content %}
+<section class="section page-head">
+    <h1>Projects</h1>
+    <div class="project-list">
+        {% for project in projects %}{{ project_item(project) }}{% endfor %}
+    </div>
+</section>
+{% endblock %}

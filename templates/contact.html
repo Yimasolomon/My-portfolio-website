@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ site.name }}{% endblock %}
+{% block description %}Contact {{ site.name }} about internships and projects.{% endblock %}
+
+{% block content %}
+<section class="section page-head">
+    <h1>Contact</h1>
+    <p class="lead">{{ site.status }}</p>
+
+    <div class="contact-grid">
+        <div>
+            {% if sent %}
+                <p class="notice" role="status">Message sent. Thank you, I will reply to the email address you gave.</p>
+            {% else %}
+                {% if error %}
+                    <p class="notice error" role="alert">{{ error }}</p>
+                {% endif %}
+
+                <form method="post" action="{{ url_for('contact') }}">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="{{ form.name }}" maxlength="100" autocomplete="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ form.email }}" maxlength="254" autocomplete="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" maxlength="2000" required>{{ form.message }}</textarea>
+
+                    <div class="hp" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button class="button" type="submit">Send message</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <aside>
+            <h2>Other ways to reach me</h2>
+            <ul class="plain">
+                <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+                <li><a href="{{ site.github }}" rel="noopener">GitHub</a></li>
+                {% if site.linkedin %}<li><a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+                <li>{{ site.location }}</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}

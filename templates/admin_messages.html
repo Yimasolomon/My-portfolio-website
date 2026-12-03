@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Messages | {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="section page-head">
+    <h1>Messages</h1>
+    {% if messages %}
+        <p class="lead">{{ messages|length }} saved, newest first.</p>
+        {% for m in messages %}
+            <article class="message">
+                <h2>{{ m.name }}</h2>
+                <p class="meta"><a href="mailto:{{ m.email }}">{{ m.email }}</a>, {{ m.created_at }} (UTC)</p>
+                <p class="message-text">{{ m.message }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p class="lead">No messages yet. They will appear here when someone uses the contact form.</p>
+    {% endif %}
+</section>
+{% endblock %}
