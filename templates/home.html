@@ -4,14 +4,26 @@
 
 {% block content %}
 <section class="hero">
-    <p class="status">{{ site.status }}</p>
-    <h1>{{ site.name }}</h1>
-    <p class="role">{{ site.role }}</p>
-    <p class="lead">{{ site.tagline }}</p>
-    <p class="actions">
-        <a class="button" href="{{ url_for('projects_page') }}">See my projects</a>
-        <a class="button secondary" href="{{ url_for('contact') }}">Get in touch</a>
-    </p>
+    <div class="hero-inner">
+        <div class="hero-text">
+            <p class="status">{{ site.status }}</p>
+            <h1>{{ site.name }}</h1>
+            <p class="role">{{ site.role }}</p>
+            <p class="lead">{{ site.tagline }}</p>
+            <p class="actions">
+                <a class="button" href="{{ url_for('projects_page') }}">See my projects</a>
+                <a class="button secondary" href="{{ url_for('contact') }}">Get in touch</a>
+            </p>
+        </div>
+
+        {% if site.photo %}
+            <img class="hero-photo"
+                 src="{{ url_for('static', filename=site.photo) }}"
+                 alt="{{ site.photo_alt }}"
+                 width="800" height="800"
+                 decoding="async">
+        {% endif %}
+    </div>
 </section>
 
 <section class="section">

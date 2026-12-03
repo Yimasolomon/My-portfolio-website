@@ -1,6 +1,8 @@
 SITE = {
     "name": "Yima Solomon Dooga",
     "role": "AI-native software engineer",
+    "photo": "images/profile.jpg",
+    "photo_alt": "Portrait of Yima Solomon Dooga",
     "tagline": (
         "I build software in Python and Go, from delivery tracking "
         "dashboards to helpdesk ticket systems."

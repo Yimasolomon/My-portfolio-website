@@ -162,6 +162,33 @@ h3 {
     padding-block: clamp(3rem, 9vw, 6rem) 3rem;
 }
 
+.hero-inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.hero-photo {
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+@media (min-width: 48rem) {
+    .hero-inner {
+        grid-template-columns: 1fr 20rem;
+        gap: 3rem;
+    }
+
+    .hero-photo {
+        justify-self: end;
+    }
+}
+
 .hero h1 {
     font-size: clamp(2.6rem, 8vw, 5.25rem);
     font-weight: 700;
