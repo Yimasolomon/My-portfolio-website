@@ -1,7 +1,7 @@
 SITE = {
+    "photo": "images/profile.jpg",
     "name": "Yima Solomon Dooga",
     "role": "AI-native software engineer",
-    "photo": "images/profile.jpg",
     "photo_alt": "Portrait of Yima Solomon Dooga",
     "tagline": (
         "I build software in Python and Go, from delivery tracking "
