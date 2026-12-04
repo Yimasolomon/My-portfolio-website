@@ -1,7 +1,3 @@
-"""Portfolio website: routes and contact form logic.
-
-Your content lives in data.py. This file only decides what each URL does.
-"""
 import os
 import re
 import secrets
