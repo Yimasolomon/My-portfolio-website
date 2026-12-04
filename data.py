@@ -9,7 +9,7 @@ SITE = {
     ),
     "status": "Open to developer internships and collaborative projects.",
     "location": "Makurdi, Nigeria",
-    "email": "smartsoletech@gmail.com",
+    "email": "doogayima@gmail.com",
     "github": "https://github.com/Yimasolomon",
     "linkedin": "https://www.linkedin.com/in/yima-dooga-95a916254/",
 }
