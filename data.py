@@ -1,5 +1,5 @@
 SITE = {
-    "photo": "images/https://avatars.githubusercontent.com/u/134448188?s=400&u=50fff45020b41cdf415de3734747be74537d3df0&v=4",
+    "photo": "images/profile.jpg",
     "name": "Yima Solomon Dooga",
     "role": "AI-native software engineer",
     "photo_alt": "Portrait of Yima Solomon Dooga",
